@@ -20,7 +20,7 @@
   matches the package version.
 * Chore: Poetry leftovers removed.
 
-## 0.4.0 (2025-09-26): Major revision
+## 0.4.0 (2025-10-06): Major revision
 
 The objective of this update is to support a major revision of https://hal.archives-ouvertes.fr/hal-03502084
 
