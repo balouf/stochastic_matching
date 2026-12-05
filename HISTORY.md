@@ -1,6 +1,6 @@
 # History
 
-## 0.4.1 (unreleased): Imbalance trigger for k-filtering
+## 0.4.1 (2026-12-05): Imbalance trigger for k-filtering
 
 * `Longest` accepts an `imbalance` option (signs per node): with `forbidden_edges` and `k`, the
   interdiction is lifted when the signed sum of the queues reaches `k` in absolute value (the mode
@@ -13,6 +13,12 @@
   lifted when a queue (a virtual queue for `VirtualQueue`) reaches `safety_k`, the test being made on the
   state before the arrival. The longest queue is then a safety net of the imbalance trigger; a null
   `imbalance` (no certificate, at a bijective vertex) leaves the net alone.
+* Chore: the `LICENSE` file now carries the MIT text, the license declared in the package metadata
+  (it still had the GPL-3.0 text of the original template).
+* Chore: `CITATION.cff` completed (version, license, repository, preferred citation).
+* Chore: CI checks that a released version is only carried by its tag, and that a release tag
+  matches the package version.
+* Chore: Poetry leftovers removed.
 
 ## 0.4.0 (2025-09-26): Major revision
 
