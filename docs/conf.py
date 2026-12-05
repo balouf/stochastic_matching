@@ -58,13 +58,16 @@ myst_enable_extensions = ["linkify", "dollarmath", "colon_fence"]
 myst_heading_anchors = 3
 myst_links_external_new_tab = True
 
+# Notebooks are stored with their outputs and never executed by the build.
+nbsphinx_execute = "never"
+
 # Add the possibility to access python documentation.
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "sklearn": ("https://scikit-learn.org/stable", None),
     "ipython": ("https://ipython.readthedocs.io/en/stable/", None),
-    "numpy": ("https://docs.scipy.org/doc/numpy/", None),
-    "scipy": ("https://docs.scipy.org/doc/scipy/reference/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
     "matplotlib": ("https://matplotlib.org/stable/", None),
     "numba": ("https://numba.readthedocs.io/en/stable/", None),
     "multiprocess": ("https://multiprocess.readthedocs.io/en/stable/", None),
@@ -113,7 +116,7 @@ language = "en"
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This patterns also effect to html_static_path and html_extra_path
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "**/.ipynb_checkpoints"]
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = "sphinx"
@@ -130,6 +133,9 @@ todo_include_todos = False
 # html_theme = 'alabaster'
 # html_theme = 'sphinx_rtd_theme'
 html_theme = "pydata_sphinx_theme"
+
+# Canonical URL of every page (the mini-sites of the papers point here).
+html_baseurl = "https://balouf.github.io/stochastic_matching/"
 
 
 # Theme options are theme-specific and customize the look and feel of a

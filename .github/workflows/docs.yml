@@ -1,35 +1,42 @@
-# This workflow will generate the docs on each push,
-# and publish them on GitHub Pages if the branch is the main one.
-# To avoid size explosion, only the current version of pages is kept.
+# This workflow builds the Sphinx docs on each push to master and on pull
+# requests, checks the URL contract (URLs printed in papers), and publishes
+# master on GitHub Pages via artifact upload
+# (Settings > Pages > Build and deployment > Source: GitHub Actions).
+# Notebooks are stored with their outputs and never executed here.
 
 name: docs
 
-on: [push]
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-          lfs: true
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.3.3  # no major tags since v8: full version
         with:
-          version: "0.8.23"
+          version: "0.13.6"  # latest uv whose checksum this setup-uv verifies
 
       - name: Setup Pandoc
         uses: pandoc/actions/setup@v1
@@ -37,15 +44,33 @@ jobs:
           version: '3.6.3'
 
       - name: Build Sphinx documentation
+        # Doctrees outside of the published site.
         run: |
           uv sync --all-extras
-          uv run sphinx-build -a -E -b html docs build
+          uv run sphinx-build -a -E -b html -d _doctrees docs build
 
-      - name: Deploy Sphinx documentation on Github Pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        if: github.ref == 'refs/heads/master'
+      - name: Check the URL contract
+        run: uv run python docs/check_url_contract.py build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
-          folder: build/
-          single-commit: true
+          path: build/
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
