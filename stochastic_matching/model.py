@@ -572,7 +572,7 @@ def simple_right_kernel(edge_kernel, seeds):
     seeds: :class:`list` of :class:`int`
         Seed edges of the kernel space. Valid seeds can be obtained from
         :meth:`~stochastic_matching.analysis.connected_components`.
-        Cf https://hal.archives-ouvertes.fr/hal-03502084.
+        Cf https://hal.science/hal-03502084.
 
     Returns
     -------

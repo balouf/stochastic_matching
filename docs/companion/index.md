@@ -46,7 +46,7 @@ realist_vampires
 :::
 
 
-[paper]: https://hal.archives-ouvertes.fr/hal-03502084
+[paper]: https://hal.science/hal-03502084
 [paper2]: https://hal.science/hal-05697834
-[paper3]: https://hal.science/hal-05697834
+[paper3]: https://hal.science/hal-05702926
 [package]: https://balouf.github.io/stochastic_matching/index.html
