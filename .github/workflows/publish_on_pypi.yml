@@ -16,12 +16,24 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Release tag matches the package version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          case "$version" in
+            *dev*) echo "::error::Refusing to publish the development version $version."; exit 1 ;;
+          esac
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match the package version $version (expected v$version)."
+            exit 1
+          fi
+          echo "Publishing $version from $GITHUB_REF_NAME"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.3.3  # no major tags since v8: full version
         with:
-          version: "0.8.23"  # Pin to specific uv version
+          version: "0.13.6"  # latest uv whose checksum this setup-uv verifies
 
       - name: Build package
         run: uv build --no-sources  # Recommended for production builds
