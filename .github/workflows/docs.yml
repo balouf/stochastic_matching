@@ -3,6 +3,8 @@
 # master on GitHub Pages via artifact upload
 # (Settings > Pages > Build and deployment > Source: GitHub Actions).
 # Notebooks are stored with their outputs and never executed here.
+# The papers of docs/papers.toml are downloaded as built bundles from the
+# releases of their repositories.
 
 name: docs
 
@@ -43,11 +45,15 @@ jobs:
         with:
           version: '3.6.3'
 
+      - name: Install the environment
+        run: uv sync --all-extras
+
+      - name: Fetch the papers
+        run: uv run paper-helper hub fetch
+
       - name: Build Sphinx documentation
         # Doctrees outside of the published site.
-        run: |
-          uv sync --all-extras
-          uv run sphinx-build -a -E -b html -d _doctrees docs build
+        run: uv run sphinx-build -a -E -b html -d _doctrees docs build
 
       - name: Check the URL contract
         run: uv run python docs/check_url_contract.py build

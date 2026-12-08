@@ -1,0 +1,13 @@
+# Papers mounted in the documentation, read by paper-helper
+# (https://github.com/balouf/paper-helper). Each paper lives in its own public
+# repository; the release of its tag holds the built paper (web edition, PDF,
+# companion notebooks), which `paper-helper hub fetch` unpacks into
+# docs/papers/<slug>/ (not versioned). Moving to a new version of a paper is
+# changing its tag here.
+schema = 1
+
+[[papers]]
+slug = "vampires"
+repo = "balouf/paper-realist-vampires"
+tag = "v2"
+mode = "bundle"

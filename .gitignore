@@ -65,6 +65,8 @@ instance/
 # Sphinx documentation
 docs/_build/
 _doctrees/
+# Papers mounted in the documentation (paper-helper hub fetch)
+docs/papers/*/
 latex/
 
 # PyBuilder

@@ -43,6 +43,9 @@ extensions = [
     "sphinx.ext.imgconverter",
     "myst_parser",
     "sphinx_copybutton",
+    # Mounts the papers of papers.toml, which `paper-helper hub fetch` unpacks into
+    # papers/<slug>/ (a paper that was not fetched gets a placeholder page and a warning).
+    "paper_helper.sphinx",
 ]
 
 def setup(app):
@@ -162,6 +165,10 @@ html_theme_options = {
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 # html_static_path = ['_static']
+
+# Pages copied as they are: the redirections of the notebooks that moved to papers/
+# (their old URLs are printed in papers, see check_url_contract.py).
+html_extra_path = ["_redirects"]
 
 
 # -- Options for HTMLHelp output ---------------------------------------

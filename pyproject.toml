@@ -33,6 +33,8 @@ Documentation = "https://balouf.github.io/stochastic_matching"
 dev = [
     "myst-parser[linkify]>=4.0.1",
     "nbsphinx>=0.9.7",
+    # Mounts the papers in the documentation (docs/papers.toml): Sphinx extension and `hub fetch`.
+    "paper-helper @ git+https://github.com/balouf/paper-helper@v0.6.4 ; python_version >= '3.11'",
     "pydata-sphinx-theme>=0.16.1",
     "pytest-cov>=7.0.0",
     "sphinx-copybutton>=0.5.2",

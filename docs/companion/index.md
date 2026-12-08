@@ -37,13 +37,8 @@ hypergraph_candy
 
 ## Follow-up: Realist Vampire(s)
 
-Companion notebook for [*Realist Vampire(s) Seeking Consenting Suicidal Person(s)*][paper3].
-
-:::{toctree}
-:caption: Realist Vampire(s)
-
-realist_vampires
-:::
+The companion notebook for [*Realist Vampire(s) Seeking Consenting Suicidal Person(s)*][paper3] has moved,
+with the web edition of the paper, to the {doc}`papers section <../papers/vampires/index>`.
 
 
 [paper]: https://hal.science/hal-03502084
