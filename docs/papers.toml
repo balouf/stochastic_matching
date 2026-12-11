@@ -23,3 +23,9 @@ slug = "polytope"
 repo = "balouf/paper-polytope"
 tag = "v8"
 mode = "build"
+
+[[papers]]
+slug = "hypergraphs"
+repo = "balouf/paper-hypergraphs"
+tag = "v3"
+mode = "bundle"
