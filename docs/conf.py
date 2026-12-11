@@ -157,7 +157,8 @@ html_theme_options = {
     "header_links_before_dropdown": 5,
     "show_nav_level": 2,
     "show_toc_level": 2,
-    "navigation_depth": 2,
+    # Three levels under a header tab: a paper, its web edition, the pages of that edition.
+    "navigation_depth": 3,
 }
 
 
