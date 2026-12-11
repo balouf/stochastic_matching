@@ -1,47 +1,44 @@
+---
+orphan: true
+---
+
 # Companion notebooks
 
-This section supports the paper [*Online Stochastic Matching: A Polytope Perspective*][paper] and its follow-ups.
+The companion notebooks show how the results of the papers that rely on the
+[stochastic_matching package][package] are obtained with it.
 
-Its goal is to demonstrate how the results from these papers can be obtained using the [stochastic_matching package][package].
-
-It contains in particular:
-
-- demonstration of the use of the [package] for theoretical description (graph categorization, etc...);
-- the production of all simulation-based results from the papers.
+They have moved to the {doc}`papers section <../papers/index>`: each paper has its pages there,
+with its web edition, its PDF and its notebooks. The former addresses of the notebooks redirect
+to the new ones.
 
 :::{warning}
-This section is NOT intended to be self-contained. Please refer to the relevant paper for context and explanations.
+The notebooks are NOT intended to be self-contained. Please refer to the relevant paper for context and explanations.
 :::
 
-## Main paper: A Polytope Perspective
+## Online Stochastic Matching: A Polytope Perspective
 
-Companion notebooks for [*Online Stochastic Matching: A Polytope Perspective*][paper].
+{doc}`Pages of the paper <../papers/polytope/index>`. Its notebooks:
+
+- {doc}`First steps <../papers/polytope/first_steps>`
+- {doc}`Polytope analysis <../papers/polytope/polytope>`
+- {doc}`Simulations <../papers/polytope/simulations>`
+
+## Realist Vampire(s) Seeking Consenting Suicidal Person(s)
+
+{doc}`Pages of the paper <../papers/vampires/index>`. Its notebook:
+
+- {doc}`Companion notebook <../papers/vampires/realist_vampires>`
+
+## Online Stochastic Matchings: Stability on Hypergraphs
+
+The notebook of [*Online Stochastic Matchings: Stability on Hypergraphs*][hypergraphs] has not moved yet:
 
 :::{toctree}
-:caption: A Polytope Perspective
-
-first_steps
-polytope
-simulations
-:::
-
-## Follow-up: Stability on Hypergraphs
-
-Companion notebook for [*Online Stochastic Matchings: Stability on Hypergraphs*][paper2].
-
-:::{toctree}
-:caption: Stability on Hypergraphs
+:maxdepth: 1
 
 hypergraph_candy
 :::
 
-## Follow-up: Realist Vampire(s)
 
-The companion notebook for [*Realist Vampire(s) Seeking Consenting Suicidal Person(s)*][paper3] has moved,
-with the web edition of the paper, to the {doc}`papers section <../papers/vampires/index>`.
-
-
-[paper]: https://hal.science/hal-03502084
-[paper2]: https://hal.science/hal-05697834
-[paper3]: https://hal.science/hal-05702926
 [package]: https://balouf.github.io/stochastic_matching/index.html
+[hypergraphs]: https://hal.science/hal-05697834

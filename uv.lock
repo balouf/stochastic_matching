@@ -1511,8 +1511,8 @@ wheels = [
 
 [[package]]
 name = "paper-helper"
-version = "0.6.4"
-source = { git = "https://github.com/balouf/paper-helper?rev=v0.6.4#6baf53e57f15a8119e1e5c181091ec5c28f77dcf" }
+version = "0.7.2"
+source = { git = "https://github.com/balouf/paper-helper?rev=v0.7.2#1a72791f9211a478209caf55ce5b143f02d5ae75" }
 dependencies = [
     { name = "beautifulsoup4" },
 ]
@@ -2409,7 +2409,7 @@ requires-dist = [
 dev = [
     { name = "myst-parser", extras = ["linkify"], specifier = ">=4.0.1" },
     { name = "nbsphinx", specifier = ">=0.9.7" },
-    { name = "paper-helper", marker = "python_full_version >= '3.11'", git = "https://github.com/balouf/paper-helper?rev=v0.6.4" },
+    { name = "paper-helper", marker = "python_full_version >= '3.11'", git = "https://github.com/balouf/paper-helper?rev=v0.7.2" },
     { name = "pydata-sphinx-theme", specifier = ">=0.16.1" },
     { name = "pytest-cov", specifier = ">=7.0.0" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },

@@ -3,8 +3,18 @@
 # master on GitHub Pages via artifact upload
 # (Settings > Pages > Build and deployment > Source: GitHub Actions).
 # Notebooks are stored with their outputs and never executed here.
-# The papers of docs/papers.toml are downloaded as built bundles from the
+#
+# The papers of docs/papers.toml come from their own repositories. Those in
+# mode "build" are rebuilt here from the sources of their tag, one job each
+# (build-paper.yml of paper-helper: Typst at the version the paper pins, the
+# notebooks taken from the release of the paper, the result kept in the cache
+# as long as neither the tag nor paper-helper changes). The others, and a
+# paper whose rebuild failed, are downloaded as built bundles from the
 # releases of their repositories.
+#
+# paper-helper is pinned twice, to the same tag: in the `uses:` of the job
+# `papers` below, and in the dev group of pyproject.toml (Sphinx extension,
+# `hub matrix`, `hub fetch`).
 
 name: docs
 
@@ -20,7 +30,53 @@ permissions:
   contents: read
 
 jobs:
+  matrix:
+    # The papers to rebuild, each with the commit of its tag.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      papers: ${{ steps.matrix.outputs.papers }}
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3  # no major tags since v8: full version
+        with:
+          version: "0.13.6"  # latest uv whose checksum this setup-uv verifies
+
+      - name: List the papers to rebuild
+        id: matrix
+        # The dev group alone (paper-helper at the version of uv.lock), without the package.
+        run: uv run --only-group dev paper-helper hub matrix --github-output
+
+  papers:
+    needs: matrix
+    if: needs.matrix.outputs.papers != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: ${{ fromJson(needs.matrix.outputs.papers) }}
+    uses: balouf/paper-helper/.github/workflows/build-paper.yml@v0.7.2
+    with:
+      repo: ${{ matrix.paper.repo }}
+      ref: ${{ matrix.paper.sha }}
+      slug: ${{ matrix.paper.slug }}
+      notebooks-from-release: ${{ matrix.paper.tag }}
+      cache: true
+
   build:
+    # Also when a paper failed to build: the bundle of its release takes its place.
+    needs: papers
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,6 +85,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Mount the rebuilt papers
+        # Only the artifacts of the built folders are named paper-<slug>.
+        uses: actions/download-artifact@v8
+        with:
+          pattern: paper-*
+          path: docs/papers
+          merge-multiple: true
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -48,8 +112,9 @@ jobs:
       - name: Install the environment
         run: uv sync --all-extras
 
-      - name: Fetch the papers
-        run: uv run paper-helper hub fetch
+      - name: Fetch the other papers
+        # The papers in mode "bundle", and those whose rebuild failed.
+        run: uv run paper-helper hub fetch --missing
 
       - name: Build Sphinx documentation
         # Doctrees outside of the published site.
@@ -64,7 +129,10 @@ jobs:
           path: build/
 
   deploy:
-    if: github.ref == 'refs/heads/master'
+    # An explicit test of `build`: the default one (success of every job
+    # upstream) would skip the deployment when a paper failed to rebuild, or
+    # when there is none to rebuild.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/master' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -22,6 +22,8 @@ from urllib.request import urlopen
 # Page (relative to the site root) -> (anchors, whether it may become a redirect).
 CONTRACT = {
     "companion/index.html": ([], False),
+    "companion/first_steps.html": ([], True),
+    "companion/polytope.html": ([], True),
     "companion/simulations.html": (
         [
             "Vertices-of-simple-graphs",

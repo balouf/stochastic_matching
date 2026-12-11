@@ -8,10 +8,17 @@ The pages of a paper are built from a tagged version of that repository, and eac
 states the version of the package that its paper pins.
 
 :::{note}
-The notebooks of [*Online Stochastic Matching: A Polytope Perspective*][polytope] and of
-[*Online Stochastic Matchings: Stability on Hypergraphs*][hypergraphs] are in the
+The notebook of [*Online Stochastic Matchings: Stability on Hypergraphs*][hypergraphs] is still in the
 {doc}`companion section <../companion/index>`.
 :::
+
+## Online Stochastic Matching: A Polytope Perspective
+
+Céline Comte, Fabien Mathieu, Sushil Mahavir Varma and Ana Bušić.
+
+- Research report: [hal-03502084][polytope], [arXiv:2112.14457][polytope-arxiv]. Its
+  {doc}`pages <polytope/index>` hold the web edition, the PDF and the companion notebooks.
+- Journal version: *Stochastic Systems*, to appear.
 
 ## Realist Vampire(s) Seeking Consenting Suicidal Person(s)
 
@@ -25,12 +32,14 @@ Fabien Mathieu.
 :::{toctree}
 :hidden:
 
+polytope/index
 vampires/index
 :::
 
 
 [package]: https://balouf.github.io/stochastic_matching/index.html
 [polytope]: https://hal.science/hal-03502084
+[polytope-arxiv]: https://arxiv.org/abs/2112.14457
 [hypergraphs]: https://hal.science/hal-05697834
 [vampires]: https://hal.science/hal-05702926
 [vampires-sagt]: https://doi.org/10.1007/978-3-032-38782-0_18

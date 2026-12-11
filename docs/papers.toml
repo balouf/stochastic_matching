@@ -4,6 +4,12 @@
 # companion notebooks), which `paper-helper hub fetch` unpacks into
 # docs/papers/<slug>/ (not versioned). Moving to a new version of a paper is
 # changing its tag here.
+#
+# mode = "build": the workflow of the documentation rebuilds the paper from
+# the sources of its tag (the notebooks still come from the release), and
+# falls back on the release if the rebuild fails. mode = "bundle": the release
+# as it is, for a paper that no longer changes. A local build takes the
+# releases in both cases.
 schema = 1
 
 [[papers]]
@@ -11,3 +17,9 @@ slug = "vampires"
 repo = "balouf/paper-realist-vampires"
 tag = "v2"
 mode = "bundle"
+
+[[papers]]
+slug = "polytope"
+repo = "balouf/paper-polytope"
+tag = "v8"
+mode = "build"
